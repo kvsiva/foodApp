@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import {
   ActivityIndicator,
   Animated,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,7 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { RestaurantCard } from "@/components/RestaurantCard";
@@ -28,13 +29,14 @@ export default function HomeScreen() {
   } = useAppContext();
   const [search, setSearch] = useState("");
   const cardAnim = useRef(new Animated.Value(0)).current;
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     refreshRestaurants();
     Animated.timing(cardAnim, {
       toValue: 1,
       duration: 500,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start();
   }, [cardAnim, refreshRestaurants]);
 
@@ -57,7 +59,11 @@ export default function HomeScreen() {
             <Text style={styles.title}>QuickEats</Text>
             <Text style={styles.subtitle}>Fresh food delivered fast</Text>
           </View>
-          <Pressable style={styles.profileButton} onPress={() => router.push("/profile")}>
+          <Pressable
+            style={styles.profileButton}
+            onPress={() => router.push("/profile")}
+            testID="home-profile-button"
+          >
             <Ionicons name="person-outline" size={20} color={PALETTE.text} />
           </Pressable>
         </View>
@@ -70,6 +76,7 @@ export default function HomeScreen() {
             style={styles.searchInput}
             placeholder="Search restaurants or dishes"
             placeholderTextColor={PALETTE.mutedText}
+            testID="home-search-input"
           />
         </View>
 
@@ -82,6 +89,7 @@ export default function HomeScreen() {
                 key={tile.id}
                 style={[styles.categoryCard, { backgroundColor: tile.color }, active && styles.activeCard]}
                 onPress={() => setSelectedCuisine(tile.id)}
+                testID={`home-category-${tile.id}`}
               >
                 <Ionicons
                   name={tile.icon as keyof typeof Ionicons.glyphMap}
@@ -102,7 +110,12 @@ export default function HomeScreen() {
         </View>
 
         {loadingRestaurants ? (
-          <ActivityIndicator size="large" color={PALETTE.primary} style={{ marginTop: 20 }} />
+          <ActivityIndicator
+            size="large"
+            color={PALETTE.primary}
+            style={{ marginTop: 20 }}
+            testID="home-loading-indicator"
+          />
         ) : (
           <Animated.View
             style={{
@@ -122,16 +135,23 @@ export default function HomeScreen() {
                 key={restaurant.id}
                 restaurant={restaurant}
                 onPress={() => router.push(`/restaurant/${restaurant.id}`)}
+                testID={`restaurant-card-${restaurant.id}`}
               />
             ))}
             {filteredRestaurants.length === 0 && (
-              <Text style={styles.emptyText}>No restaurants found for this search.</Text>
+              <Text style={styles.emptyText} testID="home-empty-state">
+                No restaurants found for this search.
+              </Text>
             )}
           </Animated.View>
         )}
       </ScrollView>
 
-      <Pressable style={styles.cartFloatingButton} onPress={() => router.push("/cart")}>
+      <Pressable
+        style={[styles.cartFloatingButton, { bottom: insets.bottom + 12 }]}
+        onPress={() => router.push("/cart")}
+        testID="home-cart-floating-button"
+      >
         <Ionicons name="cart-outline" size={20} color="#FFFFFF" />
         <Text style={styles.cartFloatingText}>Cart ({cart.reduce((a, b) => a + b.quantity, 0)})</Text>
       </Pressable>
@@ -238,7 +258,6 @@ const styles = StyleSheet.create({
   cartFloatingButton: {
     position: "absolute",
     right: 18,
-    bottom: 28,
     minHeight: 50,
     paddingHorizontal: 16,
     borderRadius: 999,

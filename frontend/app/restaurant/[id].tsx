@@ -3,13 +3,14 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MenuItemCard } from "@/components/MenuItemCard";
 import { useAppContext } from "@/context/AppContext";
@@ -24,6 +25,7 @@ export default function RestaurantScreen() {
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (!id) {
@@ -39,7 +41,7 @@ export default function RestaurantScreen() {
   if (loading) {
     return (
       <SafeAreaView style={styles.centered}>
-        <ActivityIndicator size="large" color={PALETTE.primary} />
+        <ActivityIndicator size="large" color={PALETTE.primary} testID="restaurant-loading" />
       </SafeAreaView>
     );
   }
@@ -47,8 +49,10 @@ export default function RestaurantScreen() {
   if (error || !restaurant) {
     return (
       <SafeAreaView style={styles.centered}>
-        <Text style={styles.errorText}>{error || "Restaurant not found."}</Text>
-        <Pressable style={styles.backBtn} onPress={() => router.back()}>
+        <Text style={styles.errorText} testID="restaurant-error-text">
+          {error || "Restaurant not found."}
+        </Text>
+        <Pressable style={styles.backBtn} onPress={() => router.back()} testID="restaurant-error-back">
           <Text style={styles.backBtnText}>Go Back</Text>
         </Pressable>
       </SafeAreaView>
@@ -59,11 +63,15 @@ export default function RestaurantScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topRow}>
-          <Pressable onPress={() => router.back()} style={styles.iconBtn}>
+          <Pressable onPress={() => router.back()} style={styles.iconBtn} testID="restaurant-back-button">
             <Ionicons name="arrow-back" size={20} color={PALETTE.text} />
           </Pressable>
           <Text style={styles.title}>{restaurant.name}</Text>
-          <Pressable onPress={() => router.push("/orders")} style={styles.iconBtn}>
+          <Pressable
+            onPress={() => router.push("/orders")}
+            style={styles.iconBtn}
+            testID="restaurant-orders-button"
+          >
             <Ionicons name="receipt-outline" size={20} color={PALETTE.text} />
           </Pressable>
         </View>
@@ -92,11 +100,23 @@ export default function RestaurantScreen() {
             key={item.id}
             item={item}
             onAdd={() => addToCart(restaurant, item)}
+            testID={`restaurant-add-${item.id}`}
           />
         ))}
       </ScrollView>
 
-      <Pressable style={styles.cartBtn} onPress={() => router.push("/cart")}>
+      <Pressable
+        style={[
+          styles.cartBtn,
+          {
+            bottom: Math.max(insets.bottom + 12, 16),
+            left: 16,
+            right: 16,
+          },
+        ]}
+        onPress={() => router.push("/cart")}
+        testID="restaurant-cart-cta"
+      >
         <Ionicons name="cart-outline" size={20} color="#FFFFFF" />
         <Text style={styles.cartBtnText}>Cart ({cart.reduce((a, b) => a + b.quantity, 0)})</Text>
       </Pressable>
@@ -119,7 +139,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16,
-    paddingBottom: 110,
+    paddingBottom: Platform.select({ web: 140, default: 130 }),
   },
   topRow: {
     flexDirection: "row",
@@ -182,8 +202,6 @@ const styles = StyleSheet.create({
   },
   cartBtn: {
     position: "absolute",
-    right: 16,
-    bottom: 24,
     minHeight: 50,
     borderRadius: 999,
     paddingHorizontal: 16,

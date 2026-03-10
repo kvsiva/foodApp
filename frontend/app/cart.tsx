@@ -69,7 +69,7 @@ export default function CartScreen() {
       >
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.topRow}>
-            <Pressable style={styles.iconBtn} onPress={() => router.back()}>
+            <Pressable style={styles.iconBtn} onPress={() => router.back()} testID="cart-back-button">
               <Ionicons name="arrow-back" size={20} color={PALETTE.text} />
             </Pressable>
             <Text style={styles.title}>Your Cart</Text>
@@ -107,6 +107,7 @@ export default function CartScreen() {
                       <Pressable
                         style={styles.qtyBtn}
                         onPress={() => decreaseCartItem(item.menu_item_id)}
+                        testID={`cart-decrease-${item.menu_item_id}`}
                       >
                         <Ionicons name="remove" size={16} color={PALETTE.text} />
                       </Pressable>
@@ -114,6 +115,7 @@ export default function CartScreen() {
                       <Pressable
                         style={styles.qtyBtn}
                         onPress={() => addToCart(restaurant, menuItem)}
+                        testID={`cart-increase-${item.menu_item_id}`}
                       >
                         <Ionicons name="add" size={16} color={PALETTE.text} />
                       </Pressable>
@@ -129,7 +131,7 @@ export default function CartScreen() {
             {!user && (
               <View style={styles.noticeBox}>
                 <Text style={styles.noticeText}>Please log in or continue as guest in Profile.</Text>
-                <Pressable onPress={() => router.push("/profile")}>
+                <Pressable onPress={() => router.push("/profile")} testID="cart-go-profile-button">
                   <Text style={styles.linkText}>Go to Profile</Text>
                 </Pressable>
               </View>
@@ -141,6 +143,7 @@ export default function CartScreen() {
               placeholder="Delivery address"
               placeholderTextColor={PALETTE.mutedText}
               style={styles.input}
+              testID="cart-address-input"
             />
             <TextInput
               value={notes}
@@ -149,18 +152,21 @@ export default function CartScreen() {
               placeholderTextColor={PALETTE.mutedText}
               style={[styles.input, styles.multilineInput]}
               multiline
+              testID="cart-notes-input"
             />
 
             <View style={styles.paymentRow}>
               <Pressable
                 style={[styles.payBtn, paymentMethod === "cod" && styles.payBtnActive]}
                 onPress={() => setPaymentMethod("cod")}
+                testID="cart-payment-cod"
               >
                 <Text style={styles.payBtnText}>Cash on Delivery</Text>
               </Pressable>
               <Pressable
                 style={[styles.payBtn, paymentMethod === "online" && styles.payBtnActive]}
                 onPress={() => setPaymentMethod("online")}
+                testID="cart-payment-online"
               >
                 <Text style={styles.payBtnText}>Online</Text>
               </Pressable>
@@ -172,15 +178,20 @@ export default function CartScreen() {
             <Row label="Items" value={`$${cartTotal.toFixed(2)}`} />
             <Row label="Delivery" value={`$${deliveryFee.toFixed(2)}`} />
             <Row label="Total" value={`$${grandTotal.toFixed(2)}`} bold />
-            {!!error && <Text style={styles.errorText}>{error}</Text>}
+            {!!error && (
+              <Text style={styles.errorText} testID="cart-error-text">
+                {error}
+              </Text>
+            )}
 
             <Pressable
               style={[styles.checkoutBtn, (cart.length === 0 || submitting) && styles.checkoutDisabled]}
               onPress={handleCheckout}
               disabled={cart.length === 0 || submitting}
+              testID="cart-place-order-button"
             >
               {submitting ? (
-                <ActivityIndicator color="#FFFFFF" />
+                <ActivityIndicator color="#FFFFFF" testID="cart-place-order-loading" />
               ) : (
                 <Text style={styles.checkoutText}>Place Order</Text>
               )}

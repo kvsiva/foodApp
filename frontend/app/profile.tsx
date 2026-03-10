@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -19,12 +20,21 @@ import { PALETTE } from "@/utils/constants";
 
 export default function ProfileScreen() {
   const { user, register, login, logout, setGuestUser } = useAppContext();
+  const navigation = useNavigation();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const navigateBackSafely = () => {
+    if (navigation.canGoBack()) {
+      router.back();
+      return;
+    }
+    router.replace("/");
+  };
 
   const submit = async () => {
     setError("");
@@ -35,7 +45,7 @@ export default function ProfileScreen() {
       } else {
         await login(email.trim(), password);
       }
-      router.back();
+      navigateBackSafely();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to continue.");
     } finally {
@@ -51,7 +61,7 @@ export default function ProfileScreen() {
       >
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.topRow}>
-            <Pressable style={styles.iconBtn} onPress={() => router.back()}>
+            <Pressable style={styles.iconBtn} onPress={navigateBackSafely} testID="profile-back-button">
               <Ionicons name="arrow-back" size={20} color={PALETTE.text} />
             </Pressable>
             <Text style={styles.title}>Profile</Text>
@@ -66,10 +76,10 @@ export default function ProfileScreen() {
                 {user.isGuest ? "Guest account" : "Registered account"}
               </Text>
 
-              <Pressable style={styles.primaryBtn} onPress={() => router.push("/")}> 
+              <Pressable style={styles.primaryBtn} onPress={() => router.push("/")} testID="profile-home-button">
                 <Text style={styles.primaryBtnText}>Back to Home</Text>
               </Pressable>
-              <Pressable style={styles.secondaryBtn} onPress={logout}>
+              <Pressable style={styles.secondaryBtn} onPress={logout} testID="profile-logout-button">
                 <Text style={styles.secondaryBtnText}>Log Out</Text>
               </Pressable>
             </View>
@@ -79,12 +89,14 @@ export default function ProfileScreen() {
                 <Pressable
                   style={[styles.segmentBtn, mode === "login" && styles.segmentBtnActive]}
                   onPress={() => setMode("login")}
+                  testID="profile-mode-login"
                 >
                   <Text style={styles.segmentText}>Login</Text>
                 </Pressable>
                 <Pressable
                   style={[styles.segmentBtn, mode === "register" && styles.segmentBtnActive]}
                   onPress={() => setMode("register")}
+                  testID="profile-mode-register"
                 >
                   <Text style={styles.segmentText}>Register</Text>
                 </Pressable>
@@ -97,6 +109,7 @@ export default function ProfileScreen() {
                   placeholder="Full name"
                   placeholderTextColor={PALETTE.mutedText}
                   style={styles.input}
+                  testID="profile-name-input"
                 />
               )}
               <TextInput
@@ -107,6 +120,7 @@ export default function ProfileScreen() {
                 autoCapitalize="none"
                 placeholderTextColor={PALETTE.mutedText}
                 style={styles.input}
+                testID="profile-email-input"
               />
               <TextInput
                 value={password}
@@ -115,13 +129,23 @@ export default function ProfileScreen() {
                 secureTextEntry
                 placeholderTextColor={PALETTE.mutedText}
                 style={styles.input}
+                testID="profile-password-input"
               />
 
-              {!!error && <Text style={styles.errorText}>{error}</Text>}
+              {!!error && (
+                <Text style={styles.errorText} testID="profile-error-text">
+                  {error}
+                </Text>
+              )}
 
-              <Pressable style={styles.primaryBtn} onPress={submit} disabled={loading}>
+              <Pressable
+                style={styles.primaryBtn}
+                onPress={submit}
+                disabled={loading}
+                testID="profile-submit-button"
+              >
                 {loading ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color="#FFFFFF" testID="profile-loading-indicator" />
                 ) : (
                   <Text style={styles.primaryBtnText}>
                     {mode === "register" ? "Create Account" : "Sign In"}
@@ -133,8 +157,9 @@ export default function ProfileScreen() {
                 style={styles.secondaryBtn}
                 onPress={() => {
                   setGuestUser("Guest User");
-                  router.back();
+                  navigateBackSafely();
                 }}
+                testID="profile-guest-button"
               >
                 <Text style={styles.secondaryBtnText}>Continue as Guest</Text>
               </Pressable>

@@ -12,10 +12,12 @@ function normalizeUrl(url: string): string {
 export function getApiBaseUrl(): string {
   const fromConstants =
     (Constants.expoConfig?.extra?.backendUrl as string | undefined) ||
-    (Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL as string | undefined);
+    (Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL as string | undefined) ||
+    (Constants.expoConfig?.extra?.EXPO_BACKEND_URL as string | undefined);
   const fromEnv = process.env.EXPO_PUBLIC_BACKEND_URL;
+  const fromLegacyEnv = process.env.EXPO_BACKEND_URL;
 
-  const backendUrl = fromConstants || fromEnv;
+  const backendUrl = fromConstants || fromEnv || fromLegacyEnv;
   if (!backendUrl) {
     throw new Error("Backend URL is missing. Set EXPO_PUBLIC_BACKEND_URL.");
   }

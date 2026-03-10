@@ -42,11 +42,11 @@ export default function OrdersScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topRow}>
-          <Pressable style={styles.iconBtn} onPress={() => router.back()}>
+          <Pressable style={styles.iconBtn} onPress={() => router.back()} testID="orders-back-button">
             <Ionicons name="arrow-back" size={20} color={PALETTE.text} />
           </Pressable>
           <Text style={styles.title}>Order History</Text>
-          <Pressable style={styles.iconBtn} onPress={loadOrders}>
+          <Pressable style={styles.iconBtn} onPress={loadOrders} testID="orders-refresh-button">
             <Ionicons name="refresh" size={20} color={PALETTE.text} />
           </Pressable>
         </View>
@@ -54,14 +54,14 @@ export default function OrdersScreen() {
         {!user && (
           <View style={styles.noticeCard}>
             <Text style={styles.noticeText}>Please login or continue as guest to view orders.</Text>
-            <Pressable onPress={() => router.push("/profile")}>
+            <Pressable onPress={() => router.push("/profile")} testID="orders-open-profile-button">
               <Text style={styles.linkText}>Open Profile</Text>
             </Pressable>
           </View>
         )}
 
         {loading ? (
-          <ActivityIndicator color={PALETTE.primary} size="large" />
+          <ActivityIndicator color={PALETTE.primary} size="large" testID="orders-loading" />
         ) : (
           <>
             {!!error && <Text style={styles.errorText}>{error}</Text>}
@@ -70,6 +70,7 @@ export default function OrdersScreen() {
                 key={order.id}
                 style={styles.orderCard}
                 onPress={() => router.push(`/order/${order.id}`)}
+                testID={`orders-card-${order.id}`}
               >
                 <View style={styles.cardTop}>
                   <Text style={styles.restaurantName}>{order.restaurant_name}</Text>
@@ -83,7 +84,9 @@ export default function OrdersScreen() {
               </Pressable>
             ))}
             {!error && orders.length === 0 && (
-              <Text style={styles.emptyText}>No orders yet. Place your first order now.</Text>
+              <Text style={styles.emptyText} testID="orders-empty-state">
+                No orders yet. Place your first order now.
+              </Text>
             )}
           </>
         )}

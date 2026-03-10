@@ -80,19 +80,21 @@ export default function OrderTrackingScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topRow}>
-          <Pressable style={styles.iconBtn} onPress={() => router.back()}>
+          <Pressable style={styles.iconBtn} onPress={() => router.back()} testID="track-order-back-button">
             <Ionicons name="arrow-back" size={20} color={PALETTE.text} />
           </Pressable>
           <Text style={styles.title}>Track Order</Text>
-          <Pressable style={styles.iconBtn} onPress={loadOrder}>
+          <Pressable style={styles.iconBtn} onPress={loadOrder} testID="track-order-refresh-button">
             <Ionicons name="refresh" size={20} color={PALETTE.text} />
           </Pressable>
         </View>
 
         {loading ? (
-          <ActivityIndicator size="large" color={PALETTE.primary} />
+          <ActivityIndicator size="large" color={PALETTE.primary} testID="track-order-loading" />
         ) : !order ? (
-          <Text style={styles.errorText}>{error || "Order not found."}</Text>
+          <Text style={styles.errorText} testID="track-order-error-text">
+            {error || "Order not found."}
+          </Text>
         ) : (
           <>
             <View style={styles.infoCard}>
@@ -121,15 +123,20 @@ export default function OrderTrackingScreen() {
               </View>
             </View>
 
-            {!!error && <Text style={styles.errorText}>{error}</Text>}
+            {!!error && (
+              <Text style={styles.errorText} testID="track-order-inline-error">
+                {error}
+              </Text>
+            )}
 
             <Pressable
               style={[styles.progressBtn, (!nextStatus || updating) && styles.progressBtnDisabled]}
               onPress={handleAdvance}
               disabled={!nextStatus || updating}
+              testID="track-order-advance-button"
             >
               {updating ? (
-                <ActivityIndicator color="#FFFFFF" />
+                <ActivityIndicator color="#FFFFFF" testID="track-order-advance-loading" />
               ) : (
                 <Text style={styles.progressBtnText}>
                   {nextStatus ? `Advance to ${STATUS_LABELS[nextStatus]}` : "Order Delivered"}

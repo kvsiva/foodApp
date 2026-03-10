@@ -7,9 +7,10 @@ import { PALETTE } from "@/utils/constants";
 type Props = {
   item: MenuItem;
   onAdd: () => void;
+  testID?: string;
 };
 
-export function MenuItemCard({ item, onAdd }: Props) {
+export function MenuItemCard({ item, onAdd, testID }: Props) {
   return (
     <View style={styles.card}>
       <Image source={{ uri: item.image_base64 }} style={styles.image} />
@@ -27,7 +28,7 @@ export function MenuItemCard({ item, onAdd }: Props) {
             <Text style={styles.prepText}>{item.prep_time_min} min</Text>
           </View>
 
-          <Pressable style={styles.button} onPress={onAdd}>
+          <Pressable style={styles.button} onPress={onAdd} testID={testID}>
             <Ionicons name="add" size={18} color="#FFFFFF" />
             <Text style={styles.buttonText}>Add</Text>
           </Pressable>

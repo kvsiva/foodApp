@@ -7,11 +7,12 @@ import { PALETTE } from "@/utils/constants";
 type Props = {
   restaurant: RestaurantSummary;
   onPress: () => void;
+  testID?: string;
 };
 
-export function RestaurantCard({ restaurant, onPress }: Props) {
+export function RestaurantCard({ restaurant, onPress, testID }: Props) {
   return (
-    <Pressable style={styles.card} onPress={onPress}>
+    <Pressable style={styles.card} onPress={onPress} testID={testID}>
       <Image source={{ uri: restaurant.image_base64 }} style={styles.image} />
       <View style={styles.content}>
         <Text style={styles.title}>{restaurant.name}</Text>
