@@ -1,0 +1,147 @@
+{
+  "typography": {
+    "font_family": {
+      "heading": "DM Serif Display",
+      "body": "Manrope",
+      "mono": "Space Mono"
+    },
+    "scale": {
+      "xs": "text-xs",
+      "sm": "text-sm",
+      "base": "text-base",
+      "lg": "text-lg",
+      "xl": "text-xl",
+      "2xl": "text-2xl",
+      "3xl": "text-3xl",
+      "4xl": "text-4xl",
+      "5xl": "text-5xl"
+    },
+    "weights": {
+      "light": "font-light",
+      "normal": "font-normal",
+      "medium": "font-medium",
+      "semibold": "font-semibold",
+      "bold": "font-bold",
+      "extrabold": "font-extrabold"
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#FAFAF9",
+      "foreground": "#1C1917",
+      "card": "#FFFFFF",
+      "card_foreground": "#1C1917",
+      "popover": "#FFFFFF",
+      "popover_foreground": "#1C1917",
+      "primary": "#F97316",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#E7E5E4",
+      "secondary_foreground": "#1C1917",
+      "muted": "#F5F5F4",
+      "muted_foreground": "#78716C",
+      "accent": "#FFEDD5",
+      "accent_foreground": "#9A3412",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#FFFFFF",
+      "border": "#E7E5E4",
+      "input": "#E7E5E4",
+      "ring": "#F97316"
+    },
+    "dark": {
+      "background": "#0C0A09",
+      "foreground": "#FAFAF9",
+      "card": "#1C1917",
+      "card_foreground": "#FAFAF9",
+      "popover": "#1C1917",
+      "popover_foreground": "#FAFAF9",
+      "primary": "#F97316",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#292524",
+      "secondary_foreground": "#FAFAF9",
+      "muted": "#292524",
+      "muted_foreground": "#A8A29E",
+      "accent": "#431407",
+      "accent_foreground": "#FAFAF9",
+      "destructive": "#991B1B",
+      "destructive_foreground": "#FAFAF9",
+      "border": "#292524",
+      "input": "#292524",
+      "ring": "#F97316"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "container_padding": "p-6",
+      "section_gap": "gap-8",
+      "item_gap": "gap-4"
+    },
+    "radius": {
+      "default": "rounded-xl",
+      "button": "rounded-full",
+      "input": "rounded-lg"
+    }
+  },
+  "component_guidelines": {
+    "Button": {
+      "base": "flex-row items-center justify-center rounded-full py-3 px-6",
+      "variants": {
+        "default": "bg-primary",
+        "outline": "border border-input bg-transparent",
+        "ghost": "bg-transparent",
+        "secondary": "bg-secondary"
+      },
+      "text": "text-base font-semibold text-primary-foreground"
+    },
+    "Card": {
+      "base": "bg-card rounded-xl border border-border shadow-sm overflow-hidden",
+      "content": "p-4"
+    },
+    "Input": {
+      "base": "h-12 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+    }
+  },
+  "image_urls": {
+    "hero": {
+      "burger_hero": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxidXJnZXJ8ZW58MHx8fHwxNzczMTM3NDU5fDA&ixlib=rb-4.1.0&q=85",
+      "pizza_hero": "https://images.unsplash.com/photo-1513104890138-7c749659a591?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxwaXp6YXxlbnwwfHx8fDE3NzMxMzc0NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "categories": {
+      "burger": "https://images.unsplash.com/photo-1550547660-d9450f859349?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHw0fHxidXJnZXJ8ZW58MHx8fHwxNzczMTM3NDU5fDA&ixlib=rb-4.1.0&q=85",
+      "pizza": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxwaXp6YXxlbnwwfHx8fDE3NzMxMzc0NjB8MA&ixlib=rb-4.1.0&q=85",
+      "sushi": "https://images.pexels.com/photos/4725605/pexels-photo-4725605.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "salad": "https://images.pexels.com/photos/35290619/pexels-photo-35290619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "featured": [
+      {
+        "url": "https://images.pexels.com/photos/29872713/pexels-photo-29872713.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Double Bacon Burger"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwzfHxwaXp6YXxlbnwwfHx8fDE3NzMxMzc0NjB8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Gourmet Pizza"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: This is an Expo (React Native) project. DO NOT use HTML tags like <div>, <span>, <img>. Use <View>, <Text>, <Image> from react-native or expo-image.",
+    "STEP 1: Install NativeWind and TailwindCSS to enable standard Tailwind classes. Run: `yarn add nativewind` and `yarn add --dev tailwindcss`.",
+    "STEP 2: Run `npx tailwindcss init` to create `tailwind.config.js`. Configure it to scan all file paths: `content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}']`.",
+    "STEP 3: Install Font Packages: `npx expo install @expo-google-fonts/dm-serif-display @expo-google-fonts/manrope expo-font`.",
+    "STEP 4: Load fonts in `app/_layout.tsx` using `useFonts` hook before rendering the slot.",
+    "STEP 5: Use `className` prop for styling (NativeWind). Example: `<View className='bg-white p-4 rounded-xl'>`.",
+    "STEP 6: For Icons, use `lucide-react-native`. Install: `yarn add lucide-react-native`.",
+    "STEP 7: Create a `components/ui` folder and build reusable primitives (Button, Input, Card) using React Native components + NativeWind classes matching the design guidelines above.",
+    "Avoid 'Inter' font. Use 'Manrope' for body and 'DM Serif Display' for headings.",
+    "Use 'expo-router' for navigation. File-based routing in `app/` directory.",
+    "Ensure all interactive elements have `data-testid` for testing.",
+    "Implement a 'Bento' style grid for the Home screen categories using Flexbox wrap or FlatList with numColumns."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not assume web DOM availability. Window, document, and localStorage are not available in React Native environment (use AsyncStorage).",
+    "Use `SafeAreaView` from `react-native-safe-area-context` for top-level screen containers to avoid notch overlap.",
+    "Use `ScrollView` or `FlatList` for scrollable content. Never set `overflow: scroll` in CSS.",
+    "Images must have explicit width and height or `flex: 1` with a parent container size.",
+    "For shadows, use React Native shadow props (elevation for Android, shadow* for iOS) OR NativeWind shadow classes.",
+    "Use `TouchableOpacity` or `Pressable` for buttons. Do not use `<button>`."
+  ]
+}
